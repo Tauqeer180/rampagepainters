@@ -1,0 +1,152 @@
+/* Premium Header Styles */
+.header_section {
+  background: #ffffff;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header_right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.main_nav {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+.main_nav a {
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.main_nav a:hover {
+  color: #1880a0;
+}
+
+.main_nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #1880a0;
+  transition: width 0.3s;
+}
+
+.main_nav a:hover::after {
+  width: 100%;
+}
+
+.nav_cta {
+  background: #1880a0;
+  color: #fff !important;
+  padding: 10px 25px;
+  border-radius: 5px;
+}
+
+.nav_cta:hover {
+  background: #ff0000;
+  color: #fff !important;
+}
+
+.nav_cta::after {
+  display: none;
+}
+
+.mobile_menu {
+  display: none;
+}
+
+.menu_toggle {
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+}
+
+.mobile_overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: rgba(0,0,0,0.95);
+  overflow: hidden;
+  transition: width 0.3s;
+  z-index: 9999;
+}
+
+.mobile_overlay.active {
+  width: 100%;
+}
+
+.close_btn {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  font-size: 50px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.mobile_nav_content {
+  position: relative;
+  top: 25%;
+  width: 100%;
+  text-align: center;
+}
+
+.mobile_nav_content a {
+  display: block;
+  color: #fff;
+  font-size: 24px;
+  padding: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s;
+}
+
+.mobile_nav_content a:hover {
+  color: #1880a0;
+}
+
+@media (max-width: 991px) {
+  .main_nav {
+    display: none;
+  }
+  
+  .mobile_menu {
+    display: block;
+  }
+  
+  .header_right {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .main_nav {
+    gap: 25px;
+  }
+  
+  .main_nav a {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header_section {
+    padding: 15px 0;
+  }
+}
